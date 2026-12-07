@@ -23,6 +23,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Task API endpoints.
+ * Most of the permission logic is in TaskService - this just handles HTTP stuff.
+ */
 @RestController
 @RequestMapping("/api/tasks")
 @Tag(name = "Tasks", description = "Task management APIs")
@@ -32,7 +36,7 @@ public class TaskController {
     @Autowired private TaskService taskService;
     @Autowired private CommentService commentService;
 
-    // managers only - creates new task
+    // Create task - managers only
     @PostMapping
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Create task")

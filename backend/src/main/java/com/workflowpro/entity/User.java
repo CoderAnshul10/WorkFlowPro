@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Entity representing a user in the system.
- * Users can be Admin, Manager, or Employee with different permissions.
+ * User entity - pretty straightforward.
+ * Roles: ADMIN, MANAGER, EMPLOYEE - each with different permissions.
  */
 @Entity
 @Table(name = "users")
@@ -35,6 +35,9 @@ public class User {
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    // bidirectional relationships - honestly could have made these simpler
+    // but wanted to practice JPA mappings
 
     // Tasks created by this user (if Manager)
     @OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL)

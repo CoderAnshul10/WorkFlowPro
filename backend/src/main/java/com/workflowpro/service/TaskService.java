@@ -19,6 +19,12 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Handles all the task-related business logic.
+ * This is where the permission checking happens - had to think through
+ * all the edge cases like who can see what, who can edit, etc.
+ */
+
 @Service
 public class TaskService {
 

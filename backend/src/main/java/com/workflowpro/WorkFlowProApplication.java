@@ -4,21 +4,22 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * Main entry point for WorkFlowPro Application.
+ * WorkFlowPro - Task Management System
  * 
- * WorkFlowPro is an employee task management system that allows:
- * - Admins to manage users and view all tasks
- * - Managers to create and assign tasks to employees
- * - Employees to update task status and add comments
+ * Started this project to practice Spring Boot + React.
+ * Basic CRUD with JWT auth and role-based permissions.
  */
 @SpringBootApplication
 public class WorkFlowProApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(WorkFlowProApplication.class, args);
-        System.out.println("===========================================");
-        System.out.println("  WorkFlowPro API is running!");
-        System.out.println("  Swagger UI: http://localhost:8080/swagger-ui.html");
-        System.out.println("===========================================");
+
+        // nice to see this in terminal when testing
+        System.out.println();
+        System.out.println("  WorkFlowPro is running!");
+        System.out.println("  API: http://localhost:8080");
+        System.out.println("  Swagger: http://localhost:8080/swagger-ui.html");
+        System.out.println();
     }
 }

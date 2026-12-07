@@ -5,6 +5,10 @@ import taskService from '../services/taskService';
 import TaskCard from '../components/TaskCard';
 import Loading from '../components/Loading';
 
+/**
+ * Dashboard - main landing page after login.
+ * Shows stats and recent tasks.
+ */
 const Dashboard = () => {
   const { user } = useAuth();
   const [stats, setStats] = useState(null);

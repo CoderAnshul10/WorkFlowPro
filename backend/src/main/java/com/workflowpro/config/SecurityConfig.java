@@ -20,8 +20,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * Security configuration for the application.
- * Configures JWT authentication, CORS, and role-based access control.
+ * Security config - this was the trickiest part to set up.
+ * Spring Security has changed a lot since the tutorials I was following.
+ * Had to use the new lambda-style configuration.
  */
 @Configuration
 @EnableWebSecurity
@@ -37,17 +38,12 @@ public class SecurityConfig {
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    /**
-     * Password encoder bean using BCrypt.
-     */
+    // BCrypt is industry standard for password hashing
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * Authentication provider using our custom UserDetailsService.
-     */
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
@@ -56,24 +52,19 @@ public class SecurityConfig {
         return authProvider;
     }
 
-    /**
-     * Authentication manager bean.
-     */
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
         return authConfig.getAuthenticationManager();
     }
 
-    /**
-     * Security filter chain configuration.
-     */
+    // Main security setup - took a while to get this right
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            // Disable CSRF (not needed for stateless JWT auth)
+            // no CSRF needed since we're using JWT (stateless)
             .csrf(csrf -> csrf.disable())
             
-            // Enable CORS
+            // CORS for React dev server - would need to update for production
             .cors(cors -> cors.configurationSource(request -> {
                 var corsConfig = new org.springframework.web.cors.CorsConfiguration();
                 corsConfig.addAllowedOrigin("http://localhost:3000");
@@ -101,8 +92,8 @@ public class SecurityConfig {
                 .requestMatchers("/error").permitAll()
                 
                 // Admin only endpoints
+                .requestMatchers(HttpMethod.GET, "/api/users/me").authenticated()
                 .requestMatchers("/api/users").hasRole("ADMIN")
-                .requestMatchers("/api/users/{id}").hasRole("ADMIN")
                 
                 // Manager and Admin endpoints
                 .requestMatchers(HttpMethod.POST, "/api/tasks").hasRole("MANAGER")

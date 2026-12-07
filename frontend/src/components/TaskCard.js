@@ -1,7 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-// task card for list view
+/**
+ * Task card component for list views.
+ * Shows title, status, priority, assignee, and due date.
+ */
 const TaskCard = ({ task }) => {
   const formatDate = (dateStr) => {
     if (!dateStr) return 'No due date';

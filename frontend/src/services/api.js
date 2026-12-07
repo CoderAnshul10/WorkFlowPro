@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-// axios setup - using proxy in package.json for dev
+/**
+ * Axios instance with JWT handling.
+ * Using proxy in package.json for dev so no CORS issues.
+ */
 const api = axios.create({
   baseURL: '/api',
   headers: {

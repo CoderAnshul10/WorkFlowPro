@@ -1,6 +1,10 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import authService from '../services/authService';
 
+/**
+ * Auth context - manages user state globally.
+ * Using Context instead of Redux since this app is small enough.
+ */
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
@@ -8,7 +12,8 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // check localStorage on mount - probably should add token validation later
+    // restore user from localStorage on page refresh
+    // TODO: should validate token expiry here too
     const storedUser = localStorage.getItem('user');
     const token = localStorage.getItem('token');
     
@@ -21,7 +26,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const response = await authService.login(email, password);
-    const { token, tokenType, ...userData } = response; // tokenType not used but keeping for future
+    const { token, tokenType, ...userData } = response;
     
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(userData));
